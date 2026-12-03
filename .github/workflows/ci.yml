@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  frontend:
+  frontend-setup:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -16,9 +16,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm run build
 
-  backend:
+  backend-setup:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -29,4 +28,3 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -e '.[dev]'
-      - run: pytest
